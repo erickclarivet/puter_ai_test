@@ -1,11 +1,54 @@
+<!DOCTYPE html>
 <html>
-<body>
+<head>
+    <title>Puter AI Image Generator</title>
     <script src="https://js.puter.com/v2/"></script>
+
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        #result img { max-width: 100%; margin-top: 20px; }
+        #loading { display: none; font-style: italic; }
+    </style>
+</head>
+
+<body>
+
+    <h2>Puter.ai Text → Image Demo</h2>
+
+    <input id="prompt" type="text" placeholder="Enter your image prompt" style="width: 300px;">
+    <button onclick="generateImage()">Generate</button>
+
+    <p id="loading">Generating image... please wait.</p>
+
+    <div id="result"></div>
+
     <script>
-		puter.ai.txt2img("A futuristic cityscape at night", { model: "gpt-image-1" })
-			.then(imageElement => {
-				document.body.appendChild(imageElement);
-			});
+        function generateImage() {
+            const prompt = document.getElementById("prompt").value;
+            const resultDiv = document.getElementById("result");
+            const loading = document.getElementById("loading");
+
+            if (!prompt) {
+                alert("Please enter a prompt.");
+                return;
+            }
+
+            // Clear previous image
+            resultDiv.innerHTML = "";
+            loading.style.display = "block";
+
+            // Call Puter.ai txt2img
+            puter.ai.txt2img(prompt, { model: "gpt-image-1" })
+                .then(imageElement => {
+                    loading.style.display = "none";
+                    resultDiv.appendChild(imageElement);
+                })
+                .catch(err => {
+                    loading.style.display = "none";
+                    alert("Error generating image: " + err);
+                });
+        }
     </script>
+
 </body>
 </html>
